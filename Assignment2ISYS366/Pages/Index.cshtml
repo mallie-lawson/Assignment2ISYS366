@@ -1,0 +1,112 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container mt-4">
+
+    <div class="border border-primary border-3 p-4 m-3 bg-white shadow-sm">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <a asp-page="/Privacy"
+                   asp-route-Name="Billy"
+                   asp-route-Age="6"
+                   class="text-primary fw-bold text-decoration-underline">
+                    Happy Birthday Billy
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <form method="get" asp-page="/Privacy" class="border border-primary border-3 p-4 m-3 bg-white shadow-sm">
+        <h5 class="text-black mb-3">GET</h5>
+        <div class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <label class="form-label fw-bold mb-0">Name:</label>
+                    </div>
+                    <div class="col">
+                        <input name="Name" class="form-control border-primary text-black" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <label class="form-label fw-bold mb-0">Age:</label>
+                    </div>
+                    <div class="col">
+                        <input name="Age" type="number" class="form-control border-primary text-black" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-secondary text-black w-100">Submit</button>
+            </div>
+        </div>
+    </form>
+
+    <form method="post" asp-page="/Privacy" class="border border-primary border-3 p-4 m-3 bg-white shadow-sm">
+        <h5 class="text-primary mb-3">CROSS POST</h5>
+        <div class="row g-3 align-items-center text-black">
+            <div class="col-md-5">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <label class="form-label fw-bold mb-0">Name:</label>
+                    </div>
+                    <div class="col">
+                        <input name="Person.Name" class="form-control border-primary text-black" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <label class="form-label fw-bold mb-0">Age:</label>
+                    </div>
+                    <div class="col">
+                        <input name="Person.Age" type="number" class="form-control border-primary text-black" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-secondary text-black w-100">Submit Cross Post</button>
+            </div>
+        </div>
+    </form>
+
+    <form method="post" class="border border-primary border-3 p-4 m-3 bg-white shadow-sm">
+        <h5 class="text-primary mb-3">POSTBACK</h5>
+        <div class="row g-3 align-items-center text-black">
+            <div class="col-md-5">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <label asp-for="Person.Name" class="form-label fw-bold mb-0">Name:</label>
+                    </div>
+                    <div class="col">
+                        <input asp-for="Person.Name" class="form-control border-primary text-black" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <label asp-for="Person.Age" class="form-label fw-bold mb-0">Age:</label>
+                    </div>
+                    <div class="col">
+                        <input asp-for="Person.Age" class="form-control border-primary text-black" type="number" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-secondary text-black w-100">Submit Postback</button>
+            </div>
+
+        </div>
+    </form>
+
+</div>

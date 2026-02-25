@@ -1,0 +1,21 @@
+﻿@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+@if (Model.Person == null || string.IsNullOrEmpty(Model.Person.Name))
+{
+    <h1>No birthdays today :(</h1>
+}
+else if (Model.Person != null && Model.Person.Age <= 0)
+{
+    <h1>@Model.Person.Name is @Model.Person.Age years old? Are you sure?</h1>
+}
+else
+{
+    @for (int i = 1; i <= Model.Person.Age; i++)
+    {
+        <div class="m-0">Happy @i birthday @Model.Person.Name!</div>
+    }
+}
